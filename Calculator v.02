@@ -1,0 +1,63 @@
+#include <iostream>
+#include <cmath>
+int main()
+{
+    int choose;
+    double a,b;
+    do 
+  {
+  std::cout << "Simple calculator\n";
+  std::cout << "Choose one option of 1-5: ";
+  std::cout << "1.Add \n";
+  std::cout << "2.Substraction \n";
+  std::cout << "3.Multiple \n";
+  std::cout << "4.Division \n";
+  std::cout << "5.Exit ";
+  std::cin >> choose;
+  if(std::cin.fail())
+    {
+        std::cout<<"Wrong number";
+        std::cin.clear();
+        std::cin.ignore(1000, '\n');
+        return 0;
+    }
+    
+ if (choose >= 1 && choose <= 4)
+ {
+  std::cout << "Give a number a: ";
+  std::cin >> a;
+  std::cout << "Give a number b: ";
+  std::cin >> b;
+ }
+    switch (choose)
+    {
+        case 1:
+        std::cout <<"Result: "<< a + b << "\n";
+        break;
+        case 2:
+        std::cout <<"Result: "<< a - b << "\n";
+        break;
+        case 3:
+        std::cout<<"Result: " << a * b << "\n";
+        break;
+        case 4:
+        if (b == 0)
+        {
+            std::cout<<"Wrong! can't divine by 0";
+        }
+        else
+        {
+        std::cout<<"Result: " << a / b << "\n";
+        }
+        break;
+        case 5:
+        std::cout << "Good bye :) ";
+        break;
+        default:
+        std::cout << "Invalid option ";
+        break;
+    }
+    } while (choose != 5);
+        
+    return 0;
+}
