@@ -1,0 +1,54 @@
+#include <iostream>
+
+int main()
+{
+    double x, average,sum;
+    char choice;
+    int number;
+    std::cout<<"----Average Calculator----\n";
+    std::cout << "How many numbers do you want to enter?: \n";
+    std::cin>>number;
+    if (std::cin.fail())
+    {
+        std::cout<<"Wrong number!";
+    }
+    else if (number <= 0 )
+    {
+        std::cout<<"Number must be greater!";
+    }
+    else 
+    {
+    std::cout<<"Enter  numbers: \n";
+    
+    }
+    do 
+    {
+        sum = 0;
+    for (int i=1; i <=number; i++)
+    {
+        std::cout<<"----------\n";
+        std::cout<<"Number " << i <<": ";
+        std::cin>>x;
+        if (std::cin.fail())
+        {
+            std::cout<<"Wrong number!";
+            std::cin.clear();
+            std::cin.ignore(1000, '\n');
+            i--;
+        }
+        else
+        {
+        sum += x;
+        }
+    }
+    average = sum / number;
+    std::cout<<"----------\n";
+    std::cout<<"Sum is: "<<sum<<"\n";
+    std::cout<<"----------\n";
+    std::cout<<"Average is: "<<average<<"\n";
+    std::cout << "Do you want to calculate again? (y/n): ";
+    std::cin >> choice;
+    } while (choice == 'y');
+
+    return 0;
+}
